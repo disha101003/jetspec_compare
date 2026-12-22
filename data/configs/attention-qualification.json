@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.8.0+cu128",
+  "flashinfer": "0.6.18",
+  "shape": [
+    32,
+    8,
+    128
+  ],
+  "page_size": 256,
+  "backend": "fa2",
+  "reference": "FP32 SDPA",
+  "rtol": 0.02,
+  "atol": 0.008,
+  "scope": "Local paged attention gate; not end-to-end token parity",
+  "cases": [
+    {
+      "query_length": 1,
+      "context_length": 17,
+      "max_absolute_error": 0.003962993621826172,
+      "graph_exact": true
+    },
+    {
+      "query_length": 1,
+      "context_length": 255,
+      "max_absolute_error": 0.0019136667251586914,
+      "graph_exact": true
+    },
+    {
+      "query_length": 1,
+      "context_length": 256,
+      "max_absolute_error": 0.001026839017868042,
+      "graph_exact": true
+    },
+    {
+      "query_length": 1,
+      "context_length": 257,
+      "max_absolute_error": 0.001703500747680664,
+      "graph_exact": true
+    },
+    {
+      "query_length": 1,
+      "context_length": 2048,
+      "max_absolute_error": 0.0004765838384628296,
+      "graph_exact": true
+    },
+    {
+      "query_length": 1,
+      "context_length": 2303,
+      "max_absolute_error": 0.0004195868968963623,
+      "graph_exact": true
+    },
+    {
+      "query_length": 1,
+      "context_length": 2559,
+      "max_absolute_error": 0.0004949569702148438,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 17,
+      "max_absolute_error": 0.0046994686126708984,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 255,
+      "max_absolute_error": 0.001382976770401001,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 256,
+      "max_absolute_error": 0.001346200704574585,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 257,
+      "max_absolute_error": 0.001980513334274292,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 2048,
+      "max_absolute_error": 0.0006510317325592041,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 2303,
+      "max_absolute_error": 0.0008109807968139648,
+      "graph_exact": true
+    },
+    {
+      "query_length": 8,
+      "context_length": 2559,
+      "max_absolute_error": 0.0005392581224441528,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 17,
+      "max_absolute_error": 0.008786201477050781,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 255,
+      "max_absolute_error": 0.002068817615509033,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 256,
+      "max_absolute_error": 0.0015184879302978516,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 257,
+      "max_absolute_error": 0.0020151138305664062,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 2048,
+      "max_absolute_error": 0.0009212493896484375,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 2303,
+      "max_absolute_error": 0.0006747543811798096,
+      "graph_exact": true
+    },
+    {
+      "query_length": 16,
+      "context_length": 2559,
+      "max_absolute_error": 0.0004984885454177856,
+      "graph_exact": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+/REPORT.md
+results/
+/runtime/*
+!/runtime/q.sbatch
+/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+/checkpoints/*
+!/checkpoints/README.md
+!/checkpoints/probes/
+!/checkpoints/pairs/
+!/checkpoints/b8/
