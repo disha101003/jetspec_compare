@@ -1,7 +1,4 @@
 #!/bin/bash
-#SBATCH --account=ece
-#SBATCH --qos=coe-ice
-#SBATCH --partition=coe-gpu
 #SBATCH --gres=gpu:h100:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
@@ -18,9 +15,6 @@ if [[ ${1:-compare} == pair ]]; then
     [[ ${CUDA_VISIBLE_DEVICES:-} == *,* ]]
 else
     [[ -n ${CUDA_VISIBLE_DEVICES:-} && $CUDA_VISIBLE_DEVICES != *,* ]]
-fi
-if ! command -v nvcc >/dev/null || [[ -n ${ICE_CUDA_MODULE:-} ]]; then
-    module load "${ICE_CUDA_MODULE:-cuda/12.9.1}"
 fi
 command -v nvcc
 command -v g++

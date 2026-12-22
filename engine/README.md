@@ -1,6 +1,6 @@
 # JetSpec++ on H100
 
-The [workspace guide](../README.md) covers checkpoints, the Python environment, Slurm commands and benchmark results.
+The [workspace guide](../README.md) covers checkpoints, benchmark settings and full-suite results.
 
 - [JetSpec++ serving engine](jetspec/engines/jetspec_plus_plus/) runs graphed AR, sequential and packed block drafting, and JetSpec++ Fast.
 - [H100 comparisons](bench/h100/) use the December B8 checkpoints.

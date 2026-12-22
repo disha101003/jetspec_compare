@@ -18,28 +18,10 @@ One H100 80 GB, batch size one, greedy decoding, and a 2,048-token output cap. T
 
 GSM8K covers 1,319 prompts and HumanEval covers 164. On two H100s, JetSpec++ reached 730.70 and 644.42 tok/s respectively at cap 4, and 544.92 and 477.16 at cap 12.
 
-## Run
+## Reproducing the benchmarks
 
-From the repository root on Linux x86-64 with Python 3.11, CUDA 12.9.1, and Slurm:
+1. Install the dependencies for your platform. The [environment used for the reported runs](engine/jetspec/engines/jetspec_plus_plus/requirements/requirements-x86_64.lock) records the package versions.
+2. [Download the pinned model checkpoints](checkpoints/README.md). The fitted probes, context adapters, and bonus selectors are included in this repository.
+3. Run each method on the complete `gsm8k` or `humaneval` suite using the [benchmark drivers](engine/bench/h100/). Use batch size one, greedy decoding, EOS stopping, and a 2,048-token output cap. For JetSpec++, select J1-R1 and run proposal caps 4 and 12 separately.
 
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --no-deps -r engine/jetspec/engines/jetspec_plus_plus/requirements/requirements-x86_64.lock
-mkdir -p data/results/logs
-```
-
-[Download the public checkpoints](checkpoints/README.md), then submit from the repository root. Adjust the Slurm account, partition, and QoS in [the launcher](runtime/q.sbatch) for your cluster.
-
-```bash
-# Full GSM8K, packed DFlash on one H100
-sbatch --time=04:00:00 --mem=110G runtime/q.sbatch single gsm8k parallel_dflash
-
-# Full HumanEval, JetSpec++ cap 4 on one H100
-sbatch --time=03:00:00 --mem=110G runtime/q.sbatch jetspec humaneval 4
-
-# Full GSM8K, JetSpec++ caps 4 and 12 on two H100s
-sbatch --gres=gpu:h100:2 --time=04:30:00 --mem=160G runtime/q.sbatch pair gsm8k 0
-```
-
-For `single`, choose `ar`, `parallel_dflash`, `parallel_dspark`, `sequential_dflash`, or `sequential_dspark`. Both suites support each method. Outputs go to `data/results/<job-id>/<dataset>/`.
+The [timing reducer](engine/bench/jetspec_plus_plus/paper/rule_a.py) computes throughput and τ from the saved decode rounds. An [example batch launcher](runtime/q.sbatch) is included for Slurm users.
