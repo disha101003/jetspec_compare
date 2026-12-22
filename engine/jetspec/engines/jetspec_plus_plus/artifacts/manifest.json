@@ -475,7 +475,7 @@
           },
           "sha256": {
             "namespace": "sha256_file_bytes",
-            "value": "d2c7154a4276c2440c536326c5328437ecbd6624f3e7ce3234d9537513d2c078",
+            "value": "7db30e797e62d8703227872278621fa6af44d6f075108f886e397f750a69e299",
             "resolves": true,
             "resolved_by": "Local H29 training artifact 8b-dflash/best.pt; byte-level SHA-256"
           }
@@ -529,7 +529,7 @@
           },
           "sha256": {
             "namespace": "sha256_file_bytes",
-            "value": "057d5841f1a991b84e3dcde3dc41d2fd5b990176b0ce370c28d9dd2297f42793",
+            "value": "9c7d407c302a42d90b94f29875afda328ee12b454d37a9898a2ae5773740ef1e",
             "resolves": true,
             "resolved_by": "Local H29 training artifact 8b-dspark/best.pt; byte-level SHA-256"
           }

@@ -1,6 +1,6 @@
 # JetSpec++ on H100
 
-The [workspace guide](../README.md) covers checkpoints, benchmark settings and full-suite results.
+The [workspace guide](../README.md) covers checkpoints and benchmark settings.
 
 - [JetSpec++ serving engine](jetspec/engines/jetspec_plus_plus/) runs graphed AR, sequential and packed block drafting, and JetSpec++ Fast.
 - [H100 comparisons](bench/h100/) use the December B8 checkpoints.

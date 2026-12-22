@@ -35,7 +35,7 @@ fi
 export PATH="$runtime/bin:$PATH"
 export LD_LIBRARY_PATH="$runtime/lib:${LD_LIBRARY_PATH:-}"
 nvidia-smi -L
-git rev-parse HEAD
+git rev-parse HEAD 2>/dev/null || echo "Running from a source archive"
 "$runtime/bin/python" - "$root/data/configs/attention-qualification.json" <<'PY'
 import json,sys,torch,flashinfer
 g=json.load(open(sys.argv[1]))
